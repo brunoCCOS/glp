@@ -1,0 +1,58 @@
+% Feasibility constraints of the flow network of Chapter 1 in GPA.
+% Each box labelled k is the pipe of capacity k; the dotted boxes group the
+% two parts R_1 : 1 -> 2 and R_2 : 2 -> 1.
+% Layout: two-legged nodes have legs at +-0.5; where the legs must be 1.5
+% apart the node is drawn with yscale=1.5, so every wire is straight.
+\begin{tikzpicture}[axpic, pipe/.style={draw, minimum width=0.7cm, minimum height=0.5cm, inner sep=1pt, font=\scriptsize}]
+  % ---- source s: d = x_sa + x_sb ---------------------------------------
+  \node[anchor=east] at (0,1.250) {$d$};
+  \pic[yscale=1.5] (sS) at (1.000,1.250) {comultiplication};
+  \draw (0,1.250) -- (sS-in-0);
+
+  % ---- pipes leaving s -------------------------------------------------
+  \node[pipe] (psa) at (2.750,2.000) {$3$};
+  \node[pipe] (psb) at (2.750,0.500) {$2$};
+  \draw (sS-out-0) -- (psa.west);
+  \draw (sS-out-1) -- (psb.west);
+
+  % ---- junction a: x_sa = x_ab + q_a -----------------------------------
+  \pic (jA) at (4.250,2.000) {comultiplication};
+  \draw (psa.east) -- (jA-in-0);
+  \node[pipe] (pab) at (5.750,1.500) {$1$};
+  \draw (jA-out-1) -- (pab.west);
+
+  % ---- junction b: x_sb + x_ab = q_b -----------------------------------
+  \pic (jB) at (7.250,1.000) {multiplication};
+  \draw (pab.east) -- (jB-in-0);
+  \draw (psb.east) -- (jB-in-1);
+
+  % ---- interface wires between the two parts ---------------------------
+  \draw (jA-out-0) -- (8.700,2.500);
+  \draw (jB-out-0) -- (8.700,1.000);
+  \node[above,font=\scriptsize] at (8.250,2.500) {$q_a$};
+  \node[above,font=\scriptsize] at (8.250,1.000) {$q_b$};
+
+  \node[above,font=\scriptsize] at (1.900,2.000) {$x_{sa}$};
+  \node[below,font=\scriptsize] at (1.900,0.500) {$x_{sb}$};
+  \node[above,font=\scriptsize] at (5.000,1.500) {$x_{ab}$};
+
+  \draw[dotted] (0.450,0.050) rectangle (8.450,2.950);
+  \node[anchor=south west] at (0.450,2.950) {$R_1$};
+
+  % ---- second part R_2: pipes into t and conservation at t -------------
+  \node[pipe] (pat) at (9.500,2.500) {$2$};
+  \node[pipe] (pbt) at (9.500,1.000) {$3$};
+  \draw (8.700,2.500) -- (pat.west);
+  \draw (8.700,1.000) -- (pbt.west);
+  \pic[yscale=1.5] (jT) at (11.000,1.750) {multiplication};
+  \draw (pat.east) -- (jT-in-0);
+  \draw (pbt.east) -- (jT-in-1);
+  \draw (jT-out-0) -- (12.250,1.750);
+  \node[anchor=west] at (12.250,1.750) {$d'$};
+
+  \node[above,font=\scriptsize] at (10.200,2.500) {$x_{at}$};
+  \node[below,font=\scriptsize] at (10.200,1.000) {$x_{bt}$};
+
+  \draw[dotted] (8.950,0.050) rectangle (12.000,2.950);
+  \node[anchor=south west] at (8.950,2.950) {$R_2$};
+\end{tikzpicture}

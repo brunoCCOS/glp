@@ -1,0 +1,429 @@
+% Diagrammatic proofs of the series and parallel laws for priced pipes,
+% referenced from the GLP flow section (sec:glp-flow).
+% Axiom labels to check against your own names:
+%   (spider)   black spider theorem, (G4)
+%   (linearity) GLP axiom
+%   (s.add)    as in tikz/RemarkStochastic.tex
+%   (sc.add)   scalars commute with white addition (GLA layer (iv)), reflected
+%   (bialg.)   bialgebra law between black and white structure, reflected
+%
+% Layout: two-legged nodes (multiplication, comultiplication, copy, cocopy)
+% have their legs at +-0.5 from the centre, so every wire feeding them is
+% drawn on a 0.5 grid and meets its leg straight. Where two legs must be
+% 2.0 apart, the white multiplication is drawn with yscale=2.
+
+\tikzset{
+  pipe/.style={draw, minimum width=0.7cm, minimum height=0.5cm,
+               inner sep=1pt, font=\scriptsize},
+  test/.style={draw, minimum height=0.45cm, inner sep=2pt, font=\scriptsize},
+  price/.style={circle, draw, fill=white, inner sep=1pt, font=\scriptsize}
+}
+
+\chapter{Laws for priced pipes}\label{appendix:pipe-laws}
+
+Two pieces of notation keep the pictures readable. Joining a price tag of
+price $a$ to a wire, through a black node, is drawn as a small circle
+labelled $a$ sitting on the wire:
+\[
+\begin{tikzpicture}[axpic]
+  \pic (l) at (0.500,0.500) {linear};
+  \pic[val=a] (s) at (1.500,0.500) {coscalar};
+  \draw (l-out-0) -- (s-in-0);
+  \pic (j) at (3.000,0.000) {cocopy};
+  \draw (s-out-0) -- (j-in-0);
+  \draw (0,-0.500) -- (j-in-1);
+  \draw (j-out-0) -- (3.750,0.000);
+  \node at (4.500,0.000) {$=:$};
+  \draw (5.250,0.000) -- (6.750,0.000);
+  \node[price] at (6.000,0.000) {$a$};
+\end{tikzpicture}
+\]
+Its semantics is $(x,x')\mapsto ax$ when $x=x'$, and $+\infty$ otherwise: it
+lets $x$ through and charges $ax$ for it. A priced pipe $(k,a)$ is then a
+circle $a$ followed by a pipe box $k$. Inside a pipe, the non-negativity and
+capacity tests of Section~\ref{sec:gpa-flow} are drawn as boxes $\ge0$ and
+$\le k$ with no output.
+
+\paragraph{Prices slide through pipes.} A pipe lets its value through
+unchanged, so it should not matter whether a price is charged before or
+after it.
+
+\begin{lemma}[Sliding]\label{lem:price-slide}
+\[
+\begin{tikzpicture}[axpic]
+  \node[pipe] (p) at (0.800,0) {$k$};
+  \draw (0,0) -- (p.west);
+  \draw (p.east) -- (2.400,0);
+  \node[price] at (1.800,0) {$a$};
+\end{tikzpicture}
+\;=\;
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (2.400,0);
+  \node[price] at (0.600,0) {$a$};
+  \node[pipe,fill=white] at (1.600,0) {$k$};
+\end{tikzpicture}
+\]
+\end{lemma}
+
+\begin{proof}
+Unfold the pipe and the price circle. The copy nodes of the pipe and the
+black node that joins the price tag are all black, and they are connected,
+so by (spider) they fuse into a single black spider. Its legs are the input,
+the output, the price tag, and the two tests:
+\begin{align*}
+&
+\begin{tikzpicture}[axpic]
+  \node[pipe] (p) at (0.800,0) {$k$};
+  \draw (0,0) -- (p.west);
+  \draw (p.east) -- (2.400,0);
+  \node[price] at (1.800,0) {$a$};
+\end{tikzpicture}
+\\
+\overset{\text{(spider)}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \pic (l) at (0.500,0.500) {linear};
+  \pic[val=a] (s) at (1.500,0.500) {coscalar};
+  \draw (l-out-0) -- (s-in-0);
+  \draw (0,0) -- (3.800,0);
+  \fill (2.500,0) circle (2.2pt);
+  \draw (s-out-0) to[out=0,in=135] (2.500,0);
+  \node[test] (t1) at (3.500,-0.500) {$\ge0$};
+  \node[test] (t2) at (3.500,-1.000) {$\le k$};
+  \draw (2.500,0) to[out=-45,in=180] (t1.west);
+  \draw (2.500,0) to[out=-80,in=180] (t2.west);
+\end{tikzpicture}
+\\
+\overset{\text{(spider)}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (2.400,0);
+  \node[price] at (0.600,0) {$a$};
+  \node[pipe,fill=white] at (1.600,0) {$k$};
+\end{tikzpicture}
+\end{align*}
+A spider only remembers which legs it has, not the order in which they were
+attached. So the same spider can be read either as the pipe followed by the
+price or as the price followed by the pipe.
+\end{proof}
+
+\paragraph{Prices on the same wire add up.}
+
+\begin{lemma}[Merging]\label{lem:price-merge}
+\[
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (2.400,0);
+  \node[price] at (0.700,0) {$a$};
+  \node[price] at (1.700,0) {$b$};
+\end{tikzpicture}
+\;=\;
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (2.000,0);
+  \node[price] at (1.000,0) {$a{+}b$};
+\end{tikzpicture}
+\]
+\end{lemma}
+
+\begin{proof}
+By (spider), the two black nodes that join the tags to the wire can be
+rearranged so that the tags are first joined to each other and then to the
+wire. The two linear generators in parallel are merged by (linearity), and
+the two reflected scalars after a white comultiplication combine into one by
+(s.add), exactly as in Remark~\ref{rmk:stochastic}:
+\begin{align*}
+&
+\begin{tikzpicture}[axpic]
+  \pic (l1) at (0.500,1.000) {linear};
+  \pic[val=a] (s1) at (1.500,1.000) {coscalar};
+  \draw (l1-out-0) -- (s1-in-0);
+  \pic (l2) at (0.500,0.000) {linear};
+  \pic[val=b] (s2) at (1.500,0.000) {coscalar};
+  \draw (l2-out-0) -- (s2-in-0);
+  \pic (jt) at (3.000,0.500) {cocopy};
+  \draw (s1-out-0) -- (jt-in-0);
+  \draw (s2-out-0) -- (jt-in-1);
+  \pic (j) at (4.000,0.000) {cocopy};
+  \draw (jt-out-0) -- (j-in-0);
+  \draw (0,-0.500) -- (j-in-1);
+  \draw (j-out-0) -- (5.000,0.000);
+\end{tikzpicture}
+\\
+\overset{\text{(linearity)}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \pic (l) at (0.500,0.500) {linear};
+  \pic (c) at (1.500,0.500) {comultiplication};
+  \draw (l-out-0) -- (c-in-0);
+  \pic[val=a] (s1) at (2.500,1.000) {coscalar};
+  \pic[val=b] (s2) at (2.500,0.000) {coscalar};
+  \draw (c-out-0) -- (s1-in-0);
+  \draw (c-out-1) -- (s2-in-0);
+  \pic (jt) at (3.500,0.500) {cocopy};
+  \draw (s1-out-0) -- (jt-in-0);
+  \draw (s2-out-0) -- (jt-in-1);
+  \pic (j) at (4.500,0.000) {cocopy};
+  \draw (jt-out-0) -- (j-in-0);
+  \draw (0,-0.500) -- (j-in-1);
+  \draw (j-out-0) -- (5.500,0.000);
+\end{tikzpicture}
+\\
+\overset{\text{(s.add)}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (2.000,0);
+  \node[price] at (1.000,0) {$a{+}b$};
+\end{tikzpicture}
+\end{align*}
+The first diagram is the left-hand side of the lemma after the (spider)
+rearrangement.
+\end{proof}
+
+\paragraph{A common price can be charged on the total.} If two flows carry
+the same price, it does not matter whether each is charged separately or
+their sum is charged once.
+
+\begin{lemma}[Distributing]\label{lem:price-distribute}
+\[
+\begin{tikzpicture}[axpic]
+  \pic (m) at (2.000,0) {multiplication};
+  \draw (0,0.500) -- (m-in-0);
+  \draw (0,-0.500) -- (m-in-1);
+  \node[price] at (0.750,0.500) {$a$};
+  \node[price] at (0.750,-0.500) {$a$};
+  \draw (m-out-0) -- (3.000,0);
+\end{tikzpicture}
+\;=\;
+\begin{tikzpicture}[axpic]
+  \pic (m) at (1.000,0) {multiplication};
+  \draw (0,0.500) -- (m-in-0);
+  \draw (0,-0.500) -- (m-in-1);
+  \draw (m-out-0) -- (3.000,0);
+  \node[price] at (2.250,0) {$a$};
+\end{tikzpicture}
+\]
+\end{lemma}
+
+\begin{proof}
+Merge the two linear generators by (linearity). The reflected scalar $a$ on
+each branch of the white comultiplication is then a single reflected scalar
+before it, because scalars commute with addition (sc.add). Finally, the
+bialgebra law (bialg.) lets the two black joins pass through the additions:
+joining $t_1$ to $x$ and $t_2$ to $y$, with $t_1+t_2=t$, and then adding,
+is the same as adding first and joining $t$ to $x+y$.
+\begin{align*}
+&
+\begin{tikzpicture}[axpic]
+  \pic (l) at (0.500,0.000) {linear};
+  \pic (c) at (1.500,0.000) {comultiplication};
+  \draw (l-out-0) -- (c-in-0);
+  \pic[val=a] (s1) at (2.500,0.500) {coscalar};
+  \pic[val=a] (s2) at (2.500,-0.500) {coscalar};
+  \draw (c-out-0) -- (s1-in-0);
+  \draw (c-out-1) -- (s2-in-0);
+  \pic (j1) at (4.000,1.000) {cocopy};
+  \pic (j2) at (4.000,-1.000) {cocopy};
+  \draw (0,1.500) -- (j1-in-0);
+  \draw (s1-out-0) -- (j1-in-1);
+  \draw (s2-out-0) -- (j2-in-0);
+  \draw (0,-1.500) -- (j2-in-1);
+  \pic[yscale=2] (m) at (5.000,0.000) {multiplication};
+  \draw (j1-out-0) -- (m-in-0);
+  \draw (j2-out-0) -- (m-in-1);
+  \draw (m-out-0) -- (6.000,0.000);
+\end{tikzpicture}
+\\
+\overset{\text{(sc.add)}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \pic (l) at (0.500,0.000) {linear};
+  \pic[val=a] (s) at (1.500,0.000) {coscalar};
+  \draw (l-out-0) -- (s-in-0);
+  \pic (c) at (2.500,0.000) {comultiplication};
+  \draw (s-out-0) -- (c-in-0);
+  \pic (j1) at (4.000,1.000) {cocopy};
+  \pic (j2) at (4.000,-1.000) {cocopy};
+  \draw (0,1.500) -- (j1-in-0);
+  \draw (c-out-0) -- (j1-in-1);
+  \draw (c-out-1) -- (j2-in-0);
+  \draw (0,-1.500) -- (j2-in-1);
+  \pic[yscale=2] (m) at (5.000,0.000) {multiplication};
+  \draw (j1-out-0) -- (m-in-0);
+  \draw (j2-out-0) -- (m-in-1);
+  \draw (m-out-0) -- (6.000,0.000);
+\end{tikzpicture}
+\\
+\overset{\text{(bialg.)}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \pic (m) at (1.000,0) {multiplication};
+  \draw (0,0.500) -- (m-in-0);
+  \draw (0,-0.500) -- (m-in-1);
+  \draw (m-out-0) -- (3.000,0);
+  \node[price] at (2.250,0) {$a$};
+\end{tikzpicture}
+\end{align*}
+The first diagram is the left-hand side of the lemma, unfolded, after
+(linearity).
+\end{proof}
+
+\paragraph{The two laws.} With these lemmas, the laws for priced pipes are a
+matter of moving prices around until only an unpriced equation is left.
+That remaining equation is between Graphical Polyhedral Algebra diagrams
+with the same semantics, so it is derivable by completeness of Graphical
+Polyhedral Algebra. For the parallel case, an explicit derivation is given
+in \cite{bonchi2021polyhedral}.
+
+\begin{proposition}[Series]\label{prop:pipe-series}
+\[
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (4.400,0);
+  \node[price] at (0.500,0) {$a$};
+  \node[pipe,fill=white] at (1.400,0) {$k$};
+  \node[price] at (2.400,0) {$b$};
+  \node[pipe,fill=white] at (3.400,0) {$l$};
+\end{tikzpicture}
+\;=\;
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (3.400,0);
+  \node[price] at (0.600,0) {$a{+}b$};
+  \node[pipe,fill=white] at (2.000,0) {$\min(k,l)$};
+\end{tikzpicture}
+\]
+\end{proposition}
+
+\begin{proof}
+\begin{align*}
+&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (4.400,0);
+  \node[price] at (0.500,0) {$a$};
+  \node[pipe,fill=white] at (1.400,0) {$k$};
+  \node[price] at (2.400,0) {$b$};
+  \node[pipe,fill=white] at (3.400,0) {$l$};
+\end{tikzpicture}
+\\
+\overset{\ref{lem:price-slide}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (4.400,0);
+  \node[pipe,fill=white] at (0.600,0) {$k$};
+  \node[price] at (1.600,0) {$a$};
+  \node[price] at (2.500,0) {$b$};
+  \node[pipe,fill=white] at (3.500,0) {$l$};
+\end{tikzpicture}
+\\
+\overset{\ref{lem:price-merge}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (4.000,0);
+  \node[pipe,fill=white] at (0.600,0) {$k$};
+  \node[price] at (1.900,0) {$a{+}b$};
+  \node[pipe,fill=white] at (3.200,0) {$l$};
+\end{tikzpicture}
+\\
+\overset{\ref{lem:price-slide}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (4.000,0);
+  \node[price] at (0.700,0) {$a{+}b$};
+  \node[pipe,fill=white] at (2.000,0) {$k$};
+  \node[pipe,fill=white] at (3.200,0) {$l$};
+\end{tikzpicture}
+\\
+\overset{\mathbf{GPA}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (3.400,0);
+  \node[price] at (0.600,0) {$a{+}b$};
+  \node[pipe,fill=white] at (2.000,0) {$\min(k,l)$};
+\end{tikzpicture}
+\end{align*}
+The last step is the unpriced series law: a value passes through both pipes
+exactly when $0\le x\le k$ and $0\le x\le l$, that is, when
+$0\le x\le\min(k,l)$.
+\end{proof}
+
+\begin{proposition}[Parallel, equal prices]\label{prop:pipe-parallel}
+\[
+\begin{tikzpicture}[axpic]
+  \pic (c) at (0.500,0) {comultiplication};
+  \draw (-0.250,0) -- (c-in-0);
+  \pic (m) at (3.800,0) {multiplication};
+  \draw (c-out-0) -- (m-in-0);
+  \draw (c-out-1) -- (m-in-1);
+  \node[price] at (1.700,0.500) {$a$};
+  \node[pipe,fill=white] at (2.600,0.500) {$k$};
+  \node[price] at (1.700,-0.500) {$a$};
+  \node[pipe,fill=white] at (2.600,-0.500) {$l$};
+  \draw (m-out-0) -- (4.550,0);
+\end{tikzpicture}
+\;=\;
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (3.000,0);
+  \node[price] at (0.600,0) {$a$};
+  \node[pipe,fill=white] at (1.800,0) {$k{+}l$};
+\end{tikzpicture}
+\]
+\end{proposition}
+
+\begin{proof}
+Slide each price past its pipe (Lemma~\ref{lem:price-slide}), so that both
+prices sit just before the white multiplication. Lemma~\ref{lem:price-distribute}
+moves them through it as a single price on the total. What remains in front
+of that price is the unpriced parallel composition of the two pipes, which
+equals one pipe of capacity $k+l$ by the parallel law of Graphical
+Polyhedral Algebra \cite{bonchi2021polyhedral}. Sliding the price back in
+front of the pipe gives the right-hand side:
+\begin{align*}
+&
+\begin{tikzpicture}[axpic]
+  \pic (c) at (0.500,0) {comultiplication};
+  \draw (-0.250,0) -- (c-in-0);
+  \pic (m) at (3.800,0) {multiplication};
+  \draw (c-out-0) -- (m-in-0);
+  \draw (c-out-1) -- (m-in-1);
+  \node[price] at (1.700,0.500) {$a$};
+  \node[pipe,fill=white] at (2.600,0.500) {$k$};
+  \node[price] at (1.700,-0.500) {$a$};
+  \node[pipe,fill=white] at (2.600,-0.500) {$l$};
+  \draw (m-out-0) -- (4.550,0);
+\end{tikzpicture}
+\\
+\overset{\ref{lem:price-slide}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \pic (c) at (0.500,0) {comultiplication};
+  \draw (-0.250,0) -- (c-in-0);
+  \pic (m) at (3.800,0) {multiplication};
+  \draw (c-out-0) -- (m-in-0);
+  \draw (c-out-1) -- (m-in-1);
+  \node[pipe,fill=white] at (1.800,0.500) {$k$};
+  \node[price] at (2.800,0.500) {$a$};
+  \node[pipe,fill=white] at (1.800,-0.500) {$l$};
+  \node[price] at (2.800,-0.500) {$a$};
+  \draw (m-out-0) -- (4.550,0);
+\end{tikzpicture}
+\\
+\overset{\ref{lem:price-distribute}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \pic (c) at (0.500,0) {comultiplication};
+  \draw (-0.250,0) -- (c-in-0);
+  \pic (m) at (2.800,0) {multiplication};
+  \draw (c-out-0) -- (m-in-0);
+  \draw (c-out-1) -- (m-in-1);
+  \node[pipe,fill=white] at (1.800,0.500) {$k$};
+  \node[pipe,fill=white] at (1.800,-0.500) {$l$};
+  \draw (m-out-0) -- (4.300,0);
+  \node[price] at (3.700,0) {$a$};
+\end{tikzpicture}
+\\
+\overset{\mathbf{GPA}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (3.000,0);
+  \node[pipe,fill=white] at (1.000,0) {$k{+}l$};
+  \node[price] at (2.300,0) {$a$};
+\end{tikzpicture}
+\\
+\overset{\ref{lem:price-slide}}{=}\;&
+\begin{tikzpicture}[axpic]
+  \draw (0,0) -- (3.000,0);
+  \node[price] at (0.600,0) {$a$};
+  \node[pipe,fill=white] at (1.800,0) {$k{+}l$};
+\end{tikzpicture}
+\end{align*}
+\end{proof}
+
+When the two prices differ, no such collapse is possible: the pair of
+pipes is not a single priced pipe, because the price per unit changes once
+the cheaper pipe is full. This is why the network of
+Figure~\ref{fig:flow-program} reduces to the two routes $(3,3)$ and
+$(2,4)$ placed side by side, and no further.

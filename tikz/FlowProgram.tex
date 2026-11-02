@@ -1,0 +1,57 @@
+% The min-cost flow program in GLP: the diagram of tikz/FlowConstraints.tex
+% with every pipe replaced by a priced pipe (capacity, price).
+% Layout: two-legged nodes have legs at +-0.5; where the legs must be 1.5
+% apart the node is drawn with yscale=1.5, so every wire is straight.
+\begin{tikzpicture}[axpic, pipe/.style={draw, minimum width=0.9cm, minimum height=0.5cm, inner sep=1pt, font=\scriptsize}]
+  % ---- source s: d = x_sa + x_sb ---------------------------------------
+  \node[anchor=east] at (0,1.250) {$d$};
+  \pic[yscale=1.5] (sS) at (1.000,1.250) {comultiplication};
+  \draw (0,1.250) -- (sS-in-0);
+
+  % ---- priced pipes leaving s ------------------------------------------
+  \node[pipe] (psa) at (2.850,2.000) {$3,1$};
+  \node[pipe] (psb) at (2.850,0.500) {$2,2$};
+  \draw (sS-out-0) -- (psa.west);
+  \draw (sS-out-1) -- (psb.west);
+
+  % ---- junction a: x_sa = x_ab + q_a -----------------------------------
+  \pic (jA) at (4.350,2.000) {comultiplication};
+  \draw (psa.east) -- (jA-in-0);
+  \node[pipe] (pab) at (5.850,1.500) {$1,1$};
+  \draw (jA-out-1) -- (pab.west);
+
+  % ---- junction b: x_sb + x_ab = q_b -----------------------------------
+  \pic (jB) at (7.350,1.000) {multiplication};
+  \draw (pab.east) -- (jB-in-0);
+  \draw (psb.east) -- (jB-in-1);
+
+  % ---- interface wires between the two parts ---------------------------
+  \draw (jA-out-0) -- (8.800,2.500);
+  \draw (jB-out-0) -- (8.800,1.000);
+  \node[above,font=\scriptsize] at (8.350,2.500) {$q_a$};
+  \node[above,font=\scriptsize] at (8.350,1.000) {$q_b$};
+
+  \node[above,font=\scriptsize] at (1.900,2.000) {$x_{sa}$};
+  \node[below,font=\scriptsize] at (1.900,0.500) {$x_{sb}$};
+  \node[above,font=\scriptsize] at (5.050,1.500) {$x_{ab}$};
+
+  \draw[dotted] (0.450,0.050) rectangle (8.550,2.950);
+  \node[anchor=south west] at (0.450,2.950) {$U$};
+
+  % ---- second part: priced pipes into t and conservation at t ----------
+  \node[pipe] (pat) at (9.700,2.500) {$2,3$};
+  \node[pipe] (pbt) at (9.700,1.000) {$3,1$};
+  \draw (8.800,2.500) -- (pat.west);
+  \draw (8.800,1.000) -- (pbt.west);
+  \pic[yscale=1.5] (jT) at (11.250,1.750) {multiplication};
+  \draw (pat.east) -- (jT-in-0);
+  \draw (pbt.east) -- (jT-in-1);
+  \draw (jT-out-0) -- (12.450,1.750);
+  \node[anchor=west] at (12.450,1.750) {$d'$};
+
+  \node[above,font=\scriptsize] at (10.450,2.500) {$x_{at}$};
+  \node[below,font=\scriptsize] at (10.450,1.000) {$x_{bt}$};
+
+  \draw[dotted] (9.050,0.050) rectangle (12.200,2.950);
+  \node[anchor=south west] at (9.050,2.950) {$W$};
+\end{tikzpicture}
