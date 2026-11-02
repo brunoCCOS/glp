@@ -20,11 +20,11 @@
     \;\begin{tikzpicture}[axpic]\node{$=$};\end{tikzpicture}\;
     \begin{tikzpicture}[axpic]
         \pic (g1) at (0.500,1.000) {copy};
-        \pic[val=A] (g2) at (1.750,1.500) {matrix};
-        \pic (g3) at (3.000,1.500) {ge};
-        \pic[val=A] (g4) at (1.750,0.500) {matrix};
-        \pic (g5) at (3.000,0.500) {coge};
-        \pic (g6) at (4.250,1.000) {cocopy};
+        \pic[val=A] (g2) at (2.000,1.500) {matrix};
+        \pic (g3) at (3.500,1.500) {ge};
+        \pic[val=A] (g4) at (2.000,0.500) {matrix};
+        \pic (g5) at (3.500,0.500) {coge};
+        \pic (g6) at (4.750,1.000) {cocopy};
         \draw (g1-out-0) to[out=0,in=180] (g2-in-0);
         \draw (g1-out-1) to[out=0,in=180] (g4-in-0);
         \draw (g2-out-0) to[out=0,in=180] (g3-in-0);
@@ -35,11 +35,11 @@
     \;\begin{tikzpicture}[axpic]\node{$\overset{(\text{antipode})}{=}$};\end{tikzpicture}\;
     \begin{tikzpicture}[axpic]
         \pic (g1) at (0.500,1.000) {copy};
-        \pic[val=A] (g2) at (1.750,1.500) {matrix};
-        \pic (g3) at (3.000,1.500) {ge};
-        \pic[val=-A] (g4) at (1.750,0.500) {matrix};
-        \pic (g5) at (3.000,0.500) {ge};
-        \pic (g6) at (4.250,1.000) {cocopy};
+        \pic[val=A] (g2) at (2.000,1.500) {matrix};
+        \pic (g3) at (3.500,1.500) {ge};
+        \pic[val=-A] (g4) at (2.000,0.500) {matrix};
+        \pic (g5) at (3.500,0.500) {ge};
+        \pic (g6) at (4.750,1.000) {cocopy};
         \draw (g1-out-0) to[out=0,in=180] (g2-in-0);
         \draw (g1-out-1) to[out=0,in=180] (g4-in-0);
         \draw (g2-out-0) to[out=0,in=180] (g3-in-0);

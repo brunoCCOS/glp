@@ -33,13 +33,15 @@ The four categories fit this simple distinction:
 \text{inequalities} & \mathbf{PCRel} & \mathbf{PolyRel}
 \end{array}
 \]
+Where $PCRel$ and $PolyRel$ are the categories whose morphisms are, just as $AffRel$ 
+encodes affine subspaces, polyhedral cones and polyhedral subspaces. 
 We do not lose equations when we add inequalities: $u=v$ can be written
 as $u\ge v$ and $v\ge u$. Nor do we change how relations compose.
 We simply gain more ways to describe them.
 
 \section{Semantics: from polyhedral cones to polyhedra}\label{sec:gpa-semantics}
 
-We begin by recalling the standard definitions of polyhedral cones and the corresponding semantic category.
+We begin by recalling the standard definitions of polyhedral cones and the corresponding semantic category we follow \cite{bonchi2021polyhedral} for this.
 
 \begin{definition}\label{def:pcform}
     A set $C \subseteq \mathbb{R}^n$ is called a \emph{polyhedral cone} if
@@ -77,6 +79,20 @@ A polyhedral cone relation can be described by pairs $(x,y)$ satisfying
 $Ax\ge By$ for suitable matrices $A$ and $B$. Composition is relational
 composition. Polyhedral cones are closed under this operation and under
 Cartesian product, so they can be combined sequentially or in parallel.
+
+This is an interesting change in perspective, is possible to relate to the objects
+through a geometric intuition or a relational one:
+a polyhedral cone is not only a shape in space of a particular format, but a
+characteristic way through which two points in space are connected.
+
+A useful picture is to fix an input $x$ and look at everything it is
+related to, $R(x)=\{y\mid By\le Ax\}$. This is again a polyhedral cone, now
+in the output space, and as $x$ moves, this region moves with it. For
+instance, the relation $x\ge y$ sends each $x$ to the half-line
+$(-\infty,x]$; drawn as a subset of the plane, it is a half-plane. Because
+the relation is a cone, whenever $x$ is related to $y$, every positive
+multiple $\lambda x$ is related to $\lambda y$, so related pairs come in
+whole rays through the origin.
 
 Notice the connection with the previous chapter: where we could write
 $Ax=By$, we can now write $Ax\ge By$. We still have no constants, and
@@ -480,17 +496,15 @@ equality can be certified in $\mathbf{GPA}$. It is this presentation,
 together with its normal form, that Chapter~\ref{sec:glp} builds on when
 it adds the generator for the objective function.
 
-\section{The transportation constraints revisited}\label{sec:gpa-travel}
+\section{The flow network revisited}\label{sec:gpa-flow}
+ 
+Recall the flow network of Chapter~\ref{chap:lp-background}. We now draw
+its constraints in Graphical Polyhedral Algebra, leaving the prices aside
+for the moment.
 
-Recall the divisible-traffic example from
-Chapter~\ref{chap:lp-background}. We now draw its constraints in
-Graphical Polyhedral Algebra, without the monetary objective. Every node
-in the diagram below is a generator; nothing is abbreviated. We follow the
-two-stage plan of Chapter~\ref{chap:lp-background}: the fuel budget is
-split as $F=f+g$, with $f$ allocated to the first stage and $g$ to the
-second, and the stages share the amount $q$ sent through $B$.
-
-One small pattern occurs three times, so we name it first. The diagram
+The building block is a single pipe. A pipe of capacity $k$ should let a
+value $x$ through unchanged, provided $0\le x\le k$. Both bounds are
+tests that we already know how to write. The diagram
 \[
 \begin{tikzpicture}[axpic]
     \pic (g1) at (0.500,0.000) {ge};
@@ -500,61 +514,114 @@ One small pattern occurs three times, so we name it first. The diagram
 \]
 denotes $\{(x,*)\mid x\ge0\}$: the inequality generator gives $x\ge y$ and
 the white counit forces $y=0$. We call it the \emph{non-negativity test}.
+Symmetrically, the diagram
+\[
+\begin{tikzpicture}[axpic]
+    \pic (g1) at (0.500,0.000) {coge};
+    \pic[val=k] (g2) at (1.500,0.000) {coscalar};
+    \pic (g3) at (2.500,0.000) {coaffine};
+    \draw (g1-out-0) -- (g2-in-0);
+\end{tikzpicture}
+\]
+denotes $\{(x,*)\mid x\le k\}$: the reflected inequality produces some
+$w\ge x$, and the reflected scalar together with the reflected affine point
+forces $w=k\cdot1=k$. We call it the \emph{capacity test}. Copying $x$
+into both tests and letting a third copy through gives the pipe:
+\[
+\begin{tikzpicture}[axpic]
+    \pic (c1) at (0.500,0.000) {copy};
+    \draw (-0.250,0.000) -- (c1-in-0);
+    \draw (c1-out-0) -- (5.000,0.500);
+    \pic (c2) at (1.500,-0.500) {copy};
+    \draw (c1-out-1) -- (c2-in-0);
+    \pic (ga) at (2.500,0.000) {ge};
+    \pic (za) at (3.500,0.000) {cozero};
+    \draw (c2-out-0) -- (ga-in-0);
+    \draw (ga-out-0) -- (za-in-0);
+    \pic (gb) at (2.500,-1.000) {coge};
+    \pic[val=k] (sb) at (3.500,-1.000) {coscalar};
+    \pic (ab) at (4.500,-1.000) {coaffine};
+    \draw (c2-out-1) -- (gb-in-0);
+    \draw (gb-out-0) -- (sb-in-0);
+    \node at (6.000,-0.250) {$=:$};
+    \node[draw, minimum width=0.7cm, minimum height=0.5cm,
+          font=\scriptsize] (p) at (7.250,-0.250) {$k$};
+    \draw (6.500,-0.250) -- (p.west);
+    \draw (p.east) -- (8.000,-0.250);
+\end{tikzpicture}
+\]
+Its semantics is $\{(x,x)\mid 0\le x\le k\}$, exactly what one expects of a
+pipe. The box on the right is only a shorthand for the diagram on the left.
 
+Junctions need no new ingredient. The white comultiplication splits a value
+into two parts that add up to it, and the white multiplication adds two
+values together, so conservation of flow at a junction is simply one of the
+white nodes. With pipes and junctions in hand, the whole network can be
+drawn. As in Chapter~\ref{chap:lp-background}, we split it in two parts:
+$R_1$ runs the pipes around the source, and $R_2$ runs the two pipes into
+the sink. This time we keep the sink as an output wire, so that the
+network has one wire in and one wire out, just like a single pipe.
+ 
 \begin{figure}[H]
     \centering
-    \resizebox{\linewidth}{!}{\input{tikz/TravelConstraints}}
-    \caption{The transportation constraints in Graphical Polyhedral Algebra.
-    The dotted boxes group the two stages $R_1:2\to1$ and $R_2:2\to0$;
-    they are not new generators. The wires $f$, $g$, and $q$ are internal.}
-    \label{fig:travel-constraints}
+    \input{tikz/FlowConstraints}
+    \caption{The flow network of Chapter~\ref{chap:lp-background} in
+    Graphical Polyhedral Algebra. Each box labelled $k$ is a pipe of
+    capacity $k$. The dotted boxes group the two parts $R_1:1\to2$ and
+    $R_2:2\to1$; the wires $q_a$ and $q_b$ are internal.}
+    \label{fig:flow-constraints}
 \end{figure}
-
+ 
 We read the diagram from left to right.
 \begin{itemize}
-    \item \emph{Fuel split.} The white comultiplication on $F$ imposes
-    $F=f+g$.
-    \item \emph{First stage $R_1$.} The allowance $f$ passes through
-    $\inlinegen{ge}$, which produces a value not exceeding $f$. The black
-    node identifies this value with $p$, so $p\le f$. The white
-    comultiplication then splits $p$ into the two roads leaving $A$,
-    imposing $x_{AB}+x_{AC}=p$. Since this sum is the fuel used by the
-    first stage, the black node states that this fuel fits in $f$.
-    The black copy sends $x_{AB}$ both to the interface, as $q$, and to a
-    non-negativity test; $x_{AC}$ goes to its own test.
-    \item \emph{Second stage $R_2$.} The same pattern appears again. The
-    allowance $g$ passes through $\inlinegen{ge}$ and the black node
-    identifies the result with $q$. The common value is the flow
-    $x_{BC}$ on the road $B\to C$, so $x_{BC}=q\le g$. A final
-    non-negativity test gives $x_{BC}\ge0$.
+    \item \emph{The source.} The white comultiplication splits the
+    demand, $d=x_{sa}+x_{sb}$, and each part enters its own pipe, of
+    capacity $3$ and $2$ respectively.
+    \item \emph{Junction $a$.} A second white comultiplication splits what
+    arrives at $a$: part of it, $x_{ab}$, goes through the pipe of
+    capacity $1$ towards $b$, and the rest, $q_a$, is handed over to the
+    second part.
+    \item \emph{Junction $b$.} The white multiplication adds what arrives
+    from $s$ and from $a$, and the total $q_b=x_{sb}+x_{ab}$ is handed
+    over to the second part.
+    \item \emph{The second part $R_2$.} The two handed-over amounts enter
+    the pipes into the sink, of capacity $2$ and $3$, and a last white
+    multiplication collects them at $t$, giving $d'=x_{at}+x_{bt}$.
 \end{itemize}
-Conservation at $B$ requires no node: the flow arriving at $B$ is the wire
-$q$, and the flow leaving $B$ is the same wire.
-
-Composing the generators inside each box gives the two stage relations
+ 
+Composing the generators inside each box gives the two relations
 \[
 \begin{aligned}
-(p,f)\,R_1\,q &\iff \exists\,x_{AB},x_{AC}\ge0:\
-x_{AB}+x_{AC}=p,\ x_{AB}=q,\ p\le f,\\
-(q,g)\,R_2\,* &\iff \exists\,x_{BC}\ge0:\ x_{BC}=q,\ x_{BC}\le g.
+d\,R_1\,(q_a,q_b) &\iff \exists\,x_{sa},x_{sb},x_{ab}:\
+\begin{aligned}[t]
+&x_{sa}+x_{sb}=d,\ \ x_{sa}-x_{ab}=q_a,\ \ x_{sb}+x_{ab}=q_b,\\
+&0\le x_{sa}\le3,\ \ 0\le x_{sb}\le2,\ \ 0\le x_{ab}\le1,
+\end{aligned}\\[1ex]
+(q_a,q_b)\,R_2\,d' &\iff 0\le q_a\le2,\ \ 0\le q_b\le3,\ \ d'=q_a+q_b.
 \end{aligned}
 \]
 These are the constraints of $U$ and $W$ in
-Chapter~\ref{chap:lp-background}, with $g=F-f$. Relational composition
-then eliminates the internal wires $f$, $g$, and $q$:
+Chapter~\ref{chap:lp-background}, with the sink left open. Relational
+composition then eliminates the internal wires $q_a$ and $q_b$, together
+with the flows hidden inside the pipes, and something pleasant happens.
+Since $q_a+q_b=x_{sa}+x_{sb}=d$, whatever enters at $s$ comes out at $t$,
+so $d'=d$. And a demand $d$ can be met exactly when $0\le d\le5$: the
+pipes leaving $s$ allow at most $5$, the five-unit plan of
+Chapter~\ref{chap:lp-background} shows that $5$ is reached, and scaling
+that plan by $d/5$ gives a plan for any smaller $d\ge0$. Hence
 \[
-(p,F)\ \text{accepted}\quad\Longleftrightarrow\quad
-\exists\,x_{AB},x_{BC},x_{AC}\ge0:\
-x_{AB}+x_{AC}=p,\ x_{BC}=x_{AB},\ x_{AB}+x_{BC}+x_{AC}\le F.
+\llbracket R_2\circ R_1\rrbracket=\{(d,d)\mid 0\le d\le5\},
 \]
-Indeed, a split $F=f+g$ with $p\le f$ and $x_{BC}\le g$ exists exactly
-when $p+x_{BC}\le F$, and $p+x_{BC}=x_{AB}+x_{BC}+x_{AC}$.
-These are precisely the original constraints. Every feasible pair
-satisfies $p=x_{AB}+x_{AC}\ge0$ and $F\ge p+x_{BC}\ge p$; conversely,
-when $0\le p\le F$, sending everything along the direct road is feasible.
-The feasible pairs are therefore $p\ge0$ and $F\ge p$.
+which is precisely the semantics of a single pipe of capacity $5$. The
+whole network behaves, from the outside, like one pipe whose capacity is
+its maximum flow.
+ 
+This is the observation with which the diagrammatic treatment of flow
+networks begins \cite{bonchi2021polyhedral}. We have only computed the
+semantics here, but completeness of Graphical Polyhedral Algebra tells us
+that the same equation can be derived from the axioms.
 
-The diagram uses no affine point: every constraint is homogeneous, so it
-lives in the conic fragment $\mathbf{GPA}_{\rtop}$, and its semantics is
-the polyhedral cone $\{(p,F)\mid 0\le p\le F\}$. No cost is attached at
-this stage: the diagram records feasibility only.
+What the diagram does not tell us is what a given flow costs. It records
+which demands are feasible, and the maximum flow can be read off as the
+end of that interval, but no price has been attached and nothing is being
+minimized. That is the step taken in Chapter~\ref{sec:glp}

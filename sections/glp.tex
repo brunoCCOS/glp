@@ -86,10 +86,21 @@ and give a brief proof.
     because infima and inf-addition are monotone in each argument.
 \end{proof}
 
-Polyhedral relations sit inside $\mathbf{LPRel}$ as the programs whose
+Again, we've moved from a geometric perspective to a relational one.
+One can relate to optimization problems both as a search over a subset
+in the vector space, or as a particular cost-relation between objects.
+
+Think of the cost $v(x,y)$ of every $y$ for a fixed $x$.
+Outside a polyhedral region of feasible outputs the cost is
+$+\infty$; there is simply no ground there. Inside that region the cost
+draws a landscape over the output space, a convex surface made of flat
+panels that only bend upwards, like the floor of a valley.
+
+Polyhedral relations, therefore, sit inside $\mathbf{LPRel}$ as the programs whose
 cost is identically zero. As in the chapter on composition and order, we
 identify a relation $P$ with the cost-valued relation that is $0$ on
 pairs in $P$ and $+\infty$ elsewhere, and we use the same letter for both.
+
 
 \begin{proposition}[Polyhedral relations in $\mathbf{LPRel}$]\label{prop:indicator-embedding}
     This identification defines an identity-on-objects strict symmetric
@@ -449,14 +460,17 @@ composes with others of its kind, and solving it, and
 eliminating one of its variables are all the same operation, composition in
 $\mathbf{LPRel}$.
 
-\section{The complete transportation program}\label{sec:glp-travel}
-
-We return to the constraint diagram of
-Section~\ref{sec:gpa-travel} and add the monetary costs $1,2,4$ on the
-roads $A\to B$, $B\to C$, and $A\to C$. The constraints stay exactly as
-they were; only the objective is new.
-
-The objective is attached road by road. For a price $c$, the diagram
+\section{The complete flow network}\label{sec:glp-flow}
+ 
+We return to the flow network of Section~\ref{sec:gpa-flow} now for the last time.
+There, the
+polyhedral calculus told us which demands the network can meet, and the
+whole network turned out to behave like a single pipe of capacity $5$.
+We now attach the prices of Figure~\ref{fig:flow-network} and ask what
+each demand costs. The constraints stay exactly as they were; only the
+objective is new.
+ 
+The objective is attached pipe by pipe. For a price $c$, the diagram
 \[
 \begin{tikzpicture}[axpic]
     \pic (g1) at (0.500,0.000) {linear};
@@ -466,56 +480,163 @@ The objective is attached road by road. For a price $c$, the diagram
 \]
 denotes the cost $(\bullet,x)\mapsto cx$: the linear generator charges
 its wire value $t$, and the reflected scalar imposes $t=cx$. We call it
-a \emph{price tag}. A black node joins the price tag to the wire carrying
-the flow, so the flow is charged at price $c$ without being changed.
-This is the same construction used for $c^\top x$ in the expressivity
-proof above.
-
+a \emph{price tag}. This is the same construction used for $c^\top x$ in
+the expressivity proof above. A black node joins the price tag to the
+wire carrying the flow, so the flow is charged at price $c$ without being
+changed. Doing this in front of a pipe of capacity $k$ gives a
+\emph{priced pipe}:
+\[
+\begin{tikzpicture}[axpic]
+    \pic (l) at (0.500,0.750) {linear};
+    \pic[val=c] (p) at (1.500,0.750) {coscalar};
+    \draw (l-out-0) -- (p-in-0);
+    \pic (k1) at (2.750,0.250) {cocopy};
+    \draw (p-out-0) -- (k1-in-0);
+    \draw (-0.250,-0.250) -- (k1-in-1);
+    \node[draw, minimum width=0.7cm, minimum height=0.5cm,
+          font=\scriptsize] (pp) at (4.250,0.250) {$k$};
+    \draw (k1-out-0) -- (pp.west);
+    \draw (pp.east) -- (5.000,0.250);
+    \node at (5.750,0.250) {$=:$};
+    \node[draw, minimum width=0.9cm, minimum height=0.5cm,
+          font=\scriptsize] (q) at (7.250,0.250) {$k,c$};
+    \draw (6.400,0.250) -- (q.west);
+    \draw (q.east) -- (8.100,0.250);
+\end{tikzpicture}
+\]
+Its semantics is the cost relation that charges $cx$ for letting $x$
+through, provided $0\le x\le k$, and that is $+\infty$ otherwise:
+\[
+(x,x')\longmapsto
+\begin{cases}
+cx, & x=x' \text{ and } 0\le x\le k,\\
++\infty, & \text{otherwise}.
+\end{cases}
+\]
+As before, the box is a shorthand. Replacing each
+pipe of Figure~\ref{fig:flow-constraints} by the corresponding priced
+pipe gives the complete program.
+ 
 \begin{figure}[H]
     \centering
-    \resizebox{\linewidth}{!}{\input{tikz/TravelProgram}}
-    \caption{The complete transportation program in Graphical Linear
+    \resizebox{\linewidth}{!}{\input{tikz/FlowProgram}}
+    \caption{The minimum-cost flow program in Graphical Linear
     Programming. It is the constraint diagram of
-    Figure~\ref{fig:travel-constraints} with one price tag on each road.
-    The dotted boxes group the stage programs $U:2\to1$ and $W:2\to0$.}
-    \label{fig:travel-program}
+    Figure~\ref{fig:flow-constraints} with every pipe priced; each box is
+    labelled with its capacity and its price. The dotted boxes group the
+    two parts $U:1\to2$ and $W:2\to1$.}
+    \label{fig:flow-program}
 \end{figure}
-
-Compared with Figure~\ref{fig:travel-constraints}, three price tags have
-been added: price $1$ on $x_{AB}$ and price $4$ on $x_{AC}$ inside the
-first stage, and price $2$ on $x_{BC}$ inside the second. All other nodes
-are polyhedral generators, which denote indicator costs: $0$ when their
-constraint holds and $+\infty$ otherwise.
-
+ 
+Compared with Figure~\ref{fig:flow-constraints}, five price tags have
+been added, one inside each box. All other nodes are polyhedral
+generators, which denote indicator costs: $0$ when their constraint holds
+and $+\infty$ otherwise. The junctions in particular are unchanged, and
+they cost nothing.
+ 
 Composition in $\mathbf{LPRel}$ adds costs and minimizes over internal
-wires. Inside each box this gives the two stage programs of
-Chapter~\ref{chap:lp-background}:
+wires. Inside each dotted box this gives the two programs of
+Chapter~\ref{chap:lp-background}, now with the sink left open:
 \[
 \begin{aligned}
-U(p,q,f) &= \inf_{x_{AB},x_{AC}\ge0}
-\{x_{AB}+4x_{AC}\mid x_{AB}+x_{AC}=p,\ x_{AB}=q,\ p\le f\},\\
-W(q,g) &= \inf_{x_{BC}\ge0}\{2x_{BC}\mid x_{BC}=q,\ x_{BC}\le g\}.
+U(d,q_a,q_b)&=\inf_{x_{sa},x_{sb},x_{ab}\ge0}
+\left\{x_{sa}+2x_{sb}+x_{ab}\;\middle|\;
+\begin{aligned}
+&x_{sa}+x_{sb}=d,\ \ x_{sa}-x_{ab}=q_a,\ \ x_{sb}+x_{ab}=q_b,\\
+&x_{sa}\le3,\ x_{sb}\le2,\ x_{ab}\le1
+\end{aligned}\right\},\\[1ex]
+W(q_a,q_b,d')&=\begin{cases}
+3q_a+q_b, & 0\le q_a\le2,\ 0\le q_b\le3,\ d'=q_a+q_b,\\
++\infty, & \text{otherwise}.
+\end{cases}
 \end{aligned}
 \]
-Composing the boxes through $q$, and the fuel split $F=f+g$, eliminates the
-internal wires $f$, $g$, and $q$. The whole diagram has interface
-$(p,F)\to *$ and denotes
+Composing the two boxes through $q_a$ and $q_b$ eliminates the internal
+wires, and the whole diagram, with interface $d\to d'$, denotes
 \[
-\inf_{q,f}\bigl(U(p,q,f)+W(q,F-f)\bigr)=V(p,F),
+(d,d')\longmapsto
+\inf_{q_a,q_b}\bigl(U(d,q_a,q_b)+W(q_a,q_b,d')\bigr)
+=\begin{cases}
+V(d), & d'=d,\\
++\infty, & \text{otherwise},
+\end{cases}
 \]
-which is the formula of Chapter~\ref{chap:lp-background}. No infimum was
-written by hand: each one comes from an internal wire. Thus the same
-connections that eliminate feasibility variables in Graphical Polyhedral
-Algebra also minimize costs in Graphical Linear Programming.
+where $V$ is the value function of Chapter~\ref{chap:lp-background}. No
+infimum was written by hand, each one comes from an internal wire. Thus
+the same connections that eliminate feasibility variables in Graphical
+Polyhedral Algebra also minimize costs in Graphical Linear Programming.
 
-The values can be read off the diagram. For $p=F=1$, the split forces
-$f=1$ and $g=0$, so $q=0$ and all traffic takes the direct road:
-$V(1,1)=4$. For $p=1$, $F=2$, the choice $f=g=1$ and $q=1$ sends all traffic
-through $B$: $V(1,2)=1+2=3$. For $p\ge0$ and $F<p$, no split satisfies
-$p\le f$ and $q\le g$ with $q\ge0$, so $V(p,F)=+\infty$.
+The values can be read off as in Chapter~\ref{chap:lp-background}, but now
+straight out of the diagram. The advantage is that one can operate directly
+and formally on the picture, in a mathematically sound way. Solving the
+problem therefore does not demand translating the flow network back into
+set-theoretic notation; it is enough to manipulate the pipes using the laws
+of Graphical Linear Programming.
 
-Finally, the three price tags can be merged into one linear generator.
-By (linearity), two linear generators in parallel equal a single linear
-generator followed by a white comultiplication; applying it twice gives a
-single generator whose value is split among the three prices. This is the
-first step towards the normal form of Theorem~\ref{thm:NormalFormGLP}.
+Two such laws do most of the work. Priced pipes placed one after the other
+merge into a single priced pipe: the flow must fit through both, so the
+capacity is the smaller of the two, and it pays both prices, so the prices
+add,
+\[
+\begin{tikzpicture}[axpic, pipe/.style={draw, minimum width=0.9cm,
+    minimum height=0.5cm, inner sep=1pt, font=\scriptsize}]
+  \node[pipe] (p1) at (0.700,0) {$k,a$};
+  \node[pipe] (p2) at (2.100,0) {$l,b$};
+  \draw (0,0) -- (p1.west); \draw (p1.east) -- (p2.west);
+  \draw (p2.east) -- (2.800,0);
+  \node at (3.300,0) {$=$};
+  \node[pipe] (p3) at (4.700,0) {$\min(k,l),\,a+b$};
+  \draw (3.700,0) -- (p3.west); \draw (p3.east) -- (5.700,0);
+\end{tikzpicture}
+\]
+The capacities combine by the series law of \cite{bonchi2021polyhedral},
+and the two price tags merge into one by (linearity). Pipes placed side by
+side, between a white comultiplication and a white multiplication, share
+the flow between them, and the composition in $\mathbf{LPRel}$ sends it
+through the cheaper pipe first. Both laws are proved diagrammatically in
+Appendix~\ref{appendix:pipe-laws}.
+
+Our network contains three routes from $s$ to $t$: $s\to a\to b\to t$,
+$s\to b\to t$, and $s\to a\to t$. Following each route and merging its
+pipes by the first law gives priced pipes $(1,3)$, $(2,3)$ and $(2,4)$.
+The network is equal to these three routes placed side by side:
+\[
+\begin{tikzpicture}[axpic, pipe/.style={draw, minimum width=0.9cm,
+    minimum height=0.5cm, inner sep=1pt, font=\scriptsize}]
+  \node[anchor=east] at (-0.250,0) {$d$};
+  \pic[yscale=2] (c1) at (0.500,0.000) {comultiplication};
+  \draw (-0.250,0) -- (c1-in-0);
+  \pic (c2) at (1.500,-1.000) {comultiplication};
+  \node[pipe] (r1) at (3.000, 1.000) {$1,3$};
+  \node[pipe] (r2) at (3.000,-0.500) {$2,3$};
+  \node[pipe] (r3) at (3.000,-1.500) {$2,4$};
+  \draw (c1-out-0) -- (r1.west);
+  \draw (c1-out-1) -- (c2-in-0);
+  \draw (c2-out-0) -- (r2.west);
+  \draw (c2-out-1) -- (r3.west);
+  \pic (m2) at (4.500,-1.000) {multiplication};
+  \pic[yscale=2] (m1) at (6.000, 0.000) {multiplication};
+  \draw (r2.east) -- (m2-in-0);
+  \draw (r3.east) -- (m2-in-1);
+  \draw (r1.east) -- (m1-in-0);
+  \draw (m2-out-0) -- (m1-in-1);
+  \draw (m1-out-0) -- (6.750,0);
+  \node[anchor=west] at (6.750,0) {$d'$};
+\end{tikzpicture}
+\]
+This is the one step that looks at the network as a whole rather than
+pipe by pipe. It holds because the pipes shared by two routes, $s\to a$ and
+$b\to t$, each have room for both routes at once ($1+2\le3$).
+
+From here everything is local. The first two routes cost $3$ per unit and
+carry $1+2=3$ units between them; the third costs $4$ and carries $2$ more.
+Reading the picture, the network is a pipe of capacity $5$ that charges $3$
+per unit for the first three units and $4$ for the last two, which is
+exactly
+\[
+V(d)=\begin{cases}3d, & 0\le d\le3,\\ 4d-3, & 3\le d\le5,\\
++\infty, & \text{otherwise}.\end{cases}
+\]
+Hence $V(1)=3$, $V(4)=13$, $V(5)=17$, and $V(6)=+\infty$. Forgetting the
+prices, the same picture reduces to a single pipe of capacity $1+2+2=5$,
+which is the maximum flow found in Section~\ref{sec:gpa-flow}.

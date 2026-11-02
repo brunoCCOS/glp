@@ -36,14 +36,6 @@ exactly when the output type of $f$ agrees with the input type of $g$.
 Associativity says that a composite process does not depend on how it is
 parenthesized.
 
-Two examples will be used repeatedly.
-
-\begin{example}[Functions]
-The category $\mathbf{Set}$ has sets as objects and functions as morphisms.
-Composition and identities are the usual ones.  A function is deterministic:
-each input has exactly one output.
-\end{example}
-
 \begin{example}[Relations]\label{ex:appendix-rel}
 The category $\mathbf{Rel}$ has sets as objects and binary relations
 $R\subseteq X\times Y$ as morphisms $R:X\to Y$.  Given $R:X\to Y$ and
@@ -80,56 +72,9 @@ fullness means that every semantic process of the intended kind can be drawn.
 These are the categorical forms of completeness and expressivity,
 respectively.
 
-\section{Parallel composition and string diagrams}
-
-Ordinary categorical composition describes processes in sequence.  To describe
-independent processes in parallel we need a second operation.
-
-\begin{definition}[Symmetric monoidal category]\label{appendix:smc}
-A \emph{symmetric monoidal category} is a category $\mathcal C$ equipped with a
-bifunctor
-\[
- \otimes:\mathcal C\times\mathcal C\longrightarrow\mathcal C,
-\]
-a monoidal unit $I$, and coherent natural isomorphisms for associativity,
-units, and symmetry.  In particular, for morphisms $f:A\to B$ and $g:C\to D$
-there is a morphism
-\[
- f\otimes g:A\otimes C\longrightarrow B\otimes D,
-\]
-and the interchange law holds:
-\[
- (f_2\circ f_1)\otimes(g_2\circ g_1)
- = (f_2\otimes g_2)\circ(f_1\otimes g_1).
-\]
-The symmetry $\sigma_{A,B}:A\otimes B\to B\otimes A$ exchanges the two
-components.
-\end{definition}
-
-\begin{definition}[Symmetric monoidal functor]\label{appendix:monoidal-functor}
-A \emph{strong symmetric monoidal functor} is a functor
-$F:\mathcal C\to\mathcal D$ equipped with natural isomorphisms
-\[
- FA\otimes FB\longrightarrow F(A\otimes B),
- \qquad I_{\mathcal D}\longrightarrow F(I_{\mathcal C}),
-\]
-compatible with associativity, units, and symmetry. These comparisons identify
-interpreting a parallel composition with composing the interpretations in
-parallel. When the comparisons are identities, the functor is \emph{strict}.
-A morphism of PROPs is a strict symmetric monoidal functor that is the identity
-on objects~\cite{maclane1998categories,bonchi2017interacting}.
-\end{definition}
-
-Mac Lane's coherence theorem allows the associativity and unit isomorphisms to
-be suppressed without ambiguity~\cite{maclane1998categories}.  We use this
-strict notation throughout.
-
-The string-diagram notation, its dictionary, and the graphical interchange law
-are introduced in Chapter~\ref{sec:gaa}, Section~\ref{sec:string-diagrams}.
-
 \section{Monoids, comonoids, and Frobenius structure}\label{appendix:frobenius}
 
-The algebraic nodes in GAA are not arbitrary operations.  They arise from
+The algebraic nodes in Graphical Affine Algebra are not arbitrary operations.  They arise from
 standard algebraic structures internal to a symmetric monoidal category.
 
 \begin{definition}[Monoid and comonoid]
@@ -195,3 +140,4 @@ category equipped coherently with such a structure on each object is called a
 is what makes the converse of a relation available graphically by reflection.
 
 \input{sections/gpa_proofs}
+\input{sections/pipe_laws}

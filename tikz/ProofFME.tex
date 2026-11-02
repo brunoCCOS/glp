@@ -393,8 +393,8 @@ Reattach the zero branches; the permutation restores their boundary positions.
 \begin{scope}[matrixnode_left/.append style={minimum height=26mm}]
 \pic[val={\Pi},] (p) at (0,-0.45) {2dmatrix};
 \end{scope}
-\begin{pgfonlayer}{background}\draw (-2.65,.3) -- (0,.3);\end{pgfonlayer}
-\begin{pgfonlayer}{background}\draw (-2.65,-.3) -- (0,-.3);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.15) -- (p-in-0);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.75) -- (p-in-1);\end{pgfonlayer}
 \pic[val={H},] (h) at (3.7,1.4) {matrix};
 \pic[] (g) at (5.75,1.4) {ge};
 \pic[val={K},] (k) at (7.8,1.4) {comatrix};
@@ -421,8 +421,8 @@ Reattach the zero branches; the permutation restores their boundary positions.
 \begin{scope}[matrixnode_left/.append style={minimum height=26mm}]
 \pic[val={\Pi},] (p) at (0,-0.45) {2dmatrix};
 \end{scope}
-\begin{pgfonlayer}{background}\draw (-2.65,.3) -- (0,.3);\end{pgfonlayer}
-\begin{pgfonlayer}{background}\draw (-2.65,-.3) -- (0,-.3);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.15) -- (p-in-0);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.75) -- (p-in-1);\end{pgfonlayer}
 \pic[val={H},] (h) at (3.7,1.4) {matrix};
 \pic[val={K},] (k) at (3.7,0) {matrix};
 \begin{pgfonlayer}{background}\draw (0,1.4) -- (h-in-0);\end{pgfonlayer}
@@ -455,8 +455,8 @@ Reattach the zero branches; the permutation restores their boundary positions.
 \begin{scope}[matrixnode_left/.append style={minimum height=26mm}]
 \pic[val={\Pi},] (p) at (0,-0.45) {2dmatrix};
 \end{scope}
-\begin{pgfonlayer}{background}\draw (-2.65,.3) -- (0,.3);\end{pgfonlayer}
-\begin{pgfonlayer}{background}\draw (-2.65,-.3) -- (0,-.3);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.15) -- (p-in-0);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.75) -- (p-in-1);\end{pgfonlayer}
 \pic[val={H},] (h) at (3.7,1.4) {matrix};
 \pic[val={J},] (k) at (3.7,0) {matrix};
 \begin{pgfonlayer}{background}\draw (0,1.4) -- (h-in-0);\end{pgfonlayer}
@@ -487,11 +487,13 @@ Reattach the zero branches; the permutation restores their boundary positions.
 \begin{scope}[matrixnode_left/.append style={minimum height=26mm}]
 \pic[val={\Pi},] (p) at (0,-0.45) {2dmatrix};
 \end{scope}
-\begin{pgfonlayer}{background}\draw (-2.65,.3) -- (0,.3);\end{pgfonlayer}
-\begin{pgfonlayer}{background}\draw (-2.65,-.3) -- (0,-.3);\end{pgfonlayer}
-\pic[val={L},] (l) at (4.1,0.7) {2dmatrix};
-\begin{pgfonlayer}{background}\draw (0,1.4) -- (2.5,1.4) to[out=0,in=180] (l-in-0);\end{pgfonlayer}
-\begin{pgfonlayer}{background}\draw (0,0) -- (2.5,0) to[out=0,in=180] (l-in-1);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.15) -- (p-in-0);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (-2.65,-.75) -- (p-in-1);\end{pgfonlayer}
+\begin{scope}[matrixnode_left/.append style={minimum height=10mm}]
+\pic[val={L},yscale=2.333] (l) at (4.1,0.7) {2dmatrix};
+\end{scope}
+\begin{pgfonlayer}{background}\draw (0,1.4) -- (l-in-0);\end{pgfonlayer}
+\begin{pgfonlayer}{background}\draw (0,0) -- (l-in-1);\end{pgfonlayer}
 \pic[] (g) at (6.3,0.7) {ge};
 \pic[] (z) at (7.6,0.7) {cozero};
 \begin{pgfonlayer}{background}\draw (l-out-0) -- (g-in-0);\end{pgfonlayer}

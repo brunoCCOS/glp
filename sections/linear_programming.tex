@@ -6,119 +6,176 @@ the definitions and conventions used in this work.
 
 \section{The structure of linear optimization}
 
-Optimization concerns the search for an object that minimizes or maximizes a
-specified criterion over a given set. Linear programs form an important class
-of optimization problems, with applications in engineering, economics, and
+Optimization concerns the search for an "ideal" object inside a set
+of feasible choices. Amongst optimization, linear programs form an important class
+of it, with applications in engineering, economics, and
 other areas of applied mathematics.
 
-An optimization problem has two components: constraints and an objective.
+Such a problem has two components: constraints and an objective.
 The constraints define the \emph{feasible region}, the set of admissible choices.
 For example, when travelling between cities, admissible routes may be restricted
 by a fuel budget, fuel consumption per kilometre, or the money available for
-refuelling. A route that violates these restrictions is infeasible.
-
-To obtain a continuous linear program, we model a divisible amount of traffic
-rather than the choice of one indivisible car route. Consider three cities
-$A,B,C$, with roads $A\to B$, $B\to C$, and $A\to C$. Let
-$x_{AB},x_{BC},x_{AC}\ge0$ be the amounts transported along these roads,
-let $p\ge0$ be the amount to transport from $A$ to $C$, and let $F\ge0$
-be the total fuel budget. Suppose each road consumes one unit of fuel per
-unit transported. The constraints are
-\[
-\begin{aligned}
-x_{AB}+x_{AC}&=p,\\
-x_{BC}&=x_{AB},\\
-x_{AB}+x_{BC}+x_{AC}&\le F,\\
-x_{AB},x_{BC},x_{AC}&\ge0.
-\end{aligned}
-\]
-The first two equations express conservation of traffic; the inequality
-expresses the fuel restriction. Requiring a single unsplit car route instead
-would require a discrete model, which is not the continuous LP considered here.
+refuelling. A route that violates these restrictions is infeasible. The objective,
+in turn, concerns a way to evaluate amongst those options to decide which one 
+is the best under specific criterion, for example, the one that is both faster
+and cheaper.
 
 Several feasible transportation plans may reach the same destination. The
 objective provides a criterion for comparing them, such as monetary cost or
 travel time. An optimal solution is a feasible choice that achieves the best
 objective value, when such a choice exists.
 
-For the continuous transportation model, suppose the monetary costs per unit
-on the three roads are $1$, $2$, and $4$, respectively. The objective is
-\[
-J(x_{AB},x_{BC},x_{AC})=x_{AB}+2x_{BC}+4x_{AC}.
-\]
-The route through $B$ costs less per unit than the direct road, but consumes
-more fuel. Thus the objective and the fuel constraint describe different
-aspects of the same choice.
+Flow networks of this kind are a classical example of linear optimization
+\cite{ahuja1993network}. Suppose a network has source $s$,
+a sink $t$, two intermediate junctions $a$ and $b$, and five pipes
+, drawn in Figure~\ref{fig:flow-network}.
+Each pipe is labelled with its capacity and with the price of sending one
+unit through it.
 
-Together, the constraints and objective define the optimization problem:
-minimize the transportation cost over the feasible flows.
-
-Combining the objective and constraints gives the value function
-\[
-V(p,F)=\inf_{x_{AB},x_{BC},x_{AC}\ge0}
-\left\{x_{AB}+2x_{BC}+4x_{AC}\;\middle|\;
-\begin{aligned}
-x_{AB}+x_{AC}&=p,\\
-x_{BC}&=x_{AB},\\
-x_{AB}+x_{BC}+x_{AC}&\le F
-\end{aligned}\right\}.
-\]
-Here $p$ and $F$ are parameters, while the three road flows are decision
-variables. For example, $V(1,1)=4$, since only the direct road is feasible,
-whereas $V(1,2)=3$, since the cheaper route through $B$ becomes feasible.
-If $p\ge0$ and $F<p$, the problem is infeasible and its value is $+\infty$.
-
-A linear program has linear equality and inequality constraints and a linear
-objective, possibly with a constant offset. The feasible region is a polyhedron: an intersection of finitely many closed half-spaces. A nonempty feasible region defined only by linear equalities is an affine subspace, but inequalities generally make it a polyhedron rather than an affine subspace.
-
-Now consider a transportation problem planned in two stages. The first stage distributes the traffic
-leaving $A$, and the second stage forwards the traffic arriving at $B$ to $C$.
-Let $q$ be the amount sent through $B$ and $f$ the fuel allocated to the
-first stage. Their separate value functions are
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,
+    vertex/.style={circle, draw, minimum size=7mm}]
+  \node[vertex] (s) {$s$};
+  \node[vertex] (a) [above right=0.6cm and 2.2cm of s] {$a$};
+  \node[vertex] (b) [below right=0.6cm and 2.2cm of s] {$b$};
+  \node[vertex] (t) [below right=0.6cm and 2.2cm of a] {$t$};
+  \draw[->] (s) -- node[above left] {\small $3,\,1$} (a);
+  \draw[->] (s) -- node[below left] {\small $2,\,2$} (b);
+  \draw[->] (a) -- node[right] {\small $1,\,1$} (b);
+  \draw[->] (a) -- node[above right] {\small $2,\,3$} (t);
+  \draw[->] (b) -- node[below right] {\small $3,\,1$} (t);
+\end{tikzpicture}
+\caption{A flow network. Each pipe is labelled with its capacity and its
+price per unit.}
+\label{fig:flow-network}
+\end{figure}
+ 
+Let $x_{sa},x_{sb},x_{ab},x_{at},x_{bt}\ge0$ be the amounts sent along the
+five pipes, and let $d\ge0$ be the amount we wish to send from $s$ to $t$.
+The constraints are
 \[
 \begin{aligned}
-U(p,q,f)&=\inf_{x_{AB},x_{AC}\ge0}
-\left\{x_{AB}+4x_{AC}\;\middle|\;
-\begin{aligned}
-x_{AB}+x_{AC}&=p,\\
-x_{AB}&=q,\\
-x_{AB}+x_{AC}&\le f
-\end{aligned}\right\},\\[1ex]
-W(q,g)&=\inf_{x_{BC}\ge0}
-\{2x_{BC}\mid x_{BC}=q,\ x_{BC}\le g\}.
+x_{sa}+x_{sb}&=d, &\qquad x_{sa}&=x_{ab}+x_{at},
+  &\qquad x_{sb}+x_{ab}&=x_{bt},\\
+x_{sa}\le3,\ \ x_{sb}&\le2, & x_{ab}&\le1, & x_{at}\le2,\ \ x_{bt}&\le3 .
 \end{aligned}
 \]
-Taking $g=F-f$, the original problem is recovered by connecting the stages
-and choosing their shared variables optimally:
+The first row expresses conservation: what leaves the source is $d$, and
+what enters each junction leaves it again. The second row expresses the
+capacities. Notice that conservation at the sink is not written down; it
+follows from the others, since everything that leaves $s$ must eventually
+reach $t$.
+
+Observe that each constrains is linear inequality, thus a half-plane in $\mathbb{R}^5$.
+The intersection of these half-planes forms a polyhedral
+and represents the set of vectors where our acceptable solutions lies.
+
+The first question one usually asks about such a network is how much it can
+carry at all. This is the \emph{maximum flow} problem: find the largest $d$
+for which the constraints above can be met. Here the answer is $5$. The two
+pipes leaving $s$ can carry at most $3+2=5$ between them, and five units can
+indeed get through: send three along $s\to a$ and two along $s\to b$, split
+the flow at $a$ into two units towards $t$ and one towards $b$, and let the
+three units arriving at $b$ continue to $t$.
+Several feasible plans may move the same amount, some are
+cheaper than others. The objective provides a criterion for comparing them.
+With the prices of Figure~\ref{fig:flow-network}, the cost of a plan is
 \[
-V(p,F)=\inf_{q,f\in\mathbb{R}}
-\bigl(U(p,q,f)+W(q,F-f)\bigr).
+J(x)=x_{sa}+2x_{sb}+x_{ab}+3x_{at}+x_{bt}.
 \]
-The costs add, and the internal choices $q$ and $f$ are eliminated by taking
-an infimum. Indeed, the two fuel inequalities admit such an $f$ exactly when
-$x_{AB}+x_{AC}+x_{BC}\le F$. All other constraints and costs are those of
-the original problem. In this example the stage values are finite or
-$+\infty$, so their sum does not require a convention for mixed infinities.
+An optimal solution is a feasible choice that achieves the best objective
+value, when such a choice exists. Finding the cheapest way to send $d$
+units is the \emph{minimum-cost flow} problem. Maximum flow is, in a sense,
+the question that comes before it: it tells us for which $d$ the
+minimum-cost problem has any solution at all.
+ 
+Combining the objective and the constraints gives the value function
+\[
+V(d)=\inf_{x\ge0}
+\left\{x_{sa}+2x_{sb}+x_{ab}+3x_{at}+x_{bt}\;\middle|\;
+\begin{aligned}
+&x_{sa}+x_{sb}=d,\ \ x_{sa}=x_{ab}+x_{at},\ \ x_{sb}+x_{ab}=x_{bt},\\
+&x_{sa}\le3,\ x_{sb}\le2,\ x_{ab}\le1,\ x_{at}\le2,\ x_{bt}\le3
+\end{aligned}\right\}.
+\]
+Here $d$ is a parameter, while the five pipe flows are decision variables.
+It is instructive to compute $V$ by hand. Two routes cost $3$ per unit,
+$s\to a\to b\to t$ and $s\to b\to t$, and together they can carry three
+units before the pipes $a\to b$ and $s\to b$ are full. Beyond that, the
+only route left is $s\to a\to t$, at $4$ per unit, and it carries two more
+units. Hence
+\[
+V(d)=\begin{cases}
+3d, & 0\le d\le3,\\
+4d-3, & 3\le d\le5,\\
++\infty, & d>5 \text{ or } d<0 .
+\end{cases}
+\]
+For example, $V(1)=3$, $V(4)=13$, and $V(5)=17$. When $d$ exceeds the
+maximum flow the problem is infeasible and its value is $+\infty$. So the
+It can also be written as a minimization in its own right: pricing the
+throughput at $-1$ and minimizing gives $\inf\{-d\mid V(d)<+\infty\}=-5$.
+The negative price is no accident. Maximization problems enter our
+framework as minimization of negated costs, and this is one reason we will
+need costs that can be negative, and even values equal to $-\infty$ when
+nothing bounds the throughput.
+ 
+A linear program has linear equality and inequality constraints and a linear
+objective, possibly with a constant offset. The feasible region is a
+polyhedron: an intersection of finitely many closed half-spaces.
+
+Now suppose the network is managed in two parts. One operator runs the
+pipes around the source, $s\to a$, $s\to b$, and $a\to b$; another runs the
+two pipes into the sink, $a\to t$ and $b\to t$. They meet at the junctions:
+let $q_a$ be the amount handed over at $a$ towards $t$, and $q_b$ the
+amount handed over at $b$. Each part has its own value function,
+\[
+\begin{aligned}
+U(d,q_a,q_b)&=\inf_{x_{sa},x_{sb},x_{ab}\ge0}
+\left\{x_{sa}+2x_{sb}+x_{ab}\;\middle|\;
+\begin{aligned}
+&x_{sa}+x_{sb}=d,\ \ x_{sa}-x_{ab}=q_a,\ \ x_{sb}+x_{ab}=q_b,\\
+&x_{sa}\le3,\ x_{sb}\le2,\ x_{ab}\le1
+\end{aligned}\right\},\\[1ex]
+W(q_a,q_b)&=\inf_{x_{at},x_{bt}\ge0}
+\{3x_{at}+x_{bt}\mid x_{at}=q_a,\ x_{bt}=q_b,\ x_{at}\le2,\ x_{bt}\le3\}.
+\end{aligned}
+\]
+The original problem is recovered by connecting the two parts and choosing
+the amounts handed over optimally:
+\[
+V(d)=\inf_{q_a,q_b\in\mathbb{R}}
+\bigl(U(d,q_a,q_b)+W(q_a,q_b)\bigr).
+\]
+The costs add, and the internal choices $q_a$ and $q_b$ are eliminated by
+taking an infimum. Every constraint of the original problem appears in
+exactly one of the two parts, and conservation at the sink comes for free,
+since $q_a+q_b=x_{sa}+x_{sb}=d$. For $d=4$, for instance, the best handover
+is $q_a=1$ and $q_b=3$: the first part pays $7$, the second pays $6$, and
+the total is $V(4)=13$, as before.
 
 Although this composition is straightforward, its notation requires explicit
-bookkeeping of interfaces, shared variables, and infima. Expanding $U$ and $W$
-introduces the additional infima that define each stage.
-
+bookkeeping of interfaces, shared variables, and infima. Expanding $U$ and
+$W$ introduces the additional infima that define each part, and a network
+with many junctions, managed in many parts, would multiply them further.
+ 
 We seek a language in which composition connects matching interfaces and the
 semantics performs the minimization over shared variables. Only the external
-interface remains exposed. This does not automatically compute the optimal
-value; rather, it removes the need to write the minimization explicitly each
-time two problems are composed. Such a language is
-\textit{compositional by construction}.
-
-Furthermore, as we will see in the next chapters, "eliminating" the inner
-variables has a geometric interpretation. We keep the external values for which
-some feasible choice of the inner variables exists. This operation is called
-projection. In our example, this means keeping the pairs $(p,F)$ that admit
-feasible choices of the flows and the shared variables $q,f$. For optimization,
-we also need to keep track of costs; we will explain how after introducing epigraphs.
-To reach that point, we need some formal definitions. The next section introduces
-the necessary notions for us.
+interface remains exposed. This removes the need to write the minimization
+explicitly each time two problems are composed and free us from having
+to keep operating the $\inf$, we operate the \textit{system parts} directly.
+Such a language is \textit{compositional by construction}.
+ 
+Furthermore, as we will see in the next chapters, eliminating the inner
+variables has a geometric interpretation. We keep the external values for
+which some feasible choice of the inner variables exists. This operation is
+called projection. In our example, projecting away the pipe flows and the
+handover amounts leaves exactly the demands $0\le d\le5$: the maximum flow
+appears as the far end of the projection. For optimization, we also need to
+keep track of costs; we will explain how after introducing epigraphs.
+To reach that point, we need some formal definitions. The next section
+introduces the necessary notions for us.
 
 \section{Necessary notions}\label{sec:lp-notions}
 

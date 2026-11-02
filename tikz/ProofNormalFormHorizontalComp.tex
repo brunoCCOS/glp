@@ -17,10 +17,10 @@
         \draw (g2-out-0) to[out=0,in=180] (g3-in-0);
         \draw (g3-out-0) to[out=0,in=180] (g4-in-0);
 
-        \pic (h1) at (6.500,0.800) {linear};
-        \pic[val=A_2] (h2) at (8.000,0.500) {2drelation};
-        \pic (h3) at (9.500,0.500) {ge};
-        \pic[val=B_2] (h4) at (11.000,0.500) {comatrix};
+        \pic (h1) at (6.500,1.100) {linear};
+        \pic[val=A_2] (h2) at (8.000,0.800) {2drelation};
+        \pic (h3) at (9.500,0.800) {ge};
+        \pic[val=B_2] (h4) at (11.000,0.800) {comatrix};
         \draw (h1-out-0) to[out=0,in=180] (h2-in-0);
         \draw (g4-out-0) to[out=0,in=180] (h2-in-1);
         \draw (h2-out-0) to[out=0,in=180] (h3-in-0);
@@ -42,15 +42,15 @@
         \draw (g2-out-0) to[out=0,in=180] (g3-in-0);
         \draw (g3-out-0) to[out=0,in=180] (g4-in-0);
 
-        \pic (h1) at (6.500,1.200) {linear};
-        \pic[val=A_{2,1}] (n1) at (8.000,1.200) {matrix};
-        \pic[val=A_{2,2}] (n2) at (8.000,-0.200) {matrix};
-        \pic (mult1) at (10.000,0.500) {multiplication};
-        \pic (aff1) at (8.500,-1.300) {affine};
-        \pic[val=s] (sc1) at (9.500,-1.300) {scalar};
-        \pic (mult2) at (11.500,-0.200) {multiplication};
-        \pic (h3) at (12.500,-0.200) {ge};
-        \pic[val=B_2] (h4) at (14.000,-0.200) {comatrix};
+        \pic (h1) at (6.500,1.500) {linear};
+        \pic[val=A_{2,1}] (n1) at (8.000,1.500) {matrix};
+        \pic[val=A_{2,2}] (n2) at (8.000,0.500) {matrix};
+        \pic (mult1) at (10.000,1.000) {multiplication};
+        \pic (aff1) at (8.500,-0.500) {affine};
+        \pic[val=s] (sc1) at (9.500,-0.500) {scalar};
+        \pic[yscale=1.5] (mult2) at (11.500,0.250) {multiplication};
+        \pic (h3) at (12.500,0.250) {ge};
+        \pic[val=B_2] (h4) at (14.000,0.250) {comatrix};
         \draw (h1-out-0) to[out=0,in=180] (n1-in-0);
         \draw (g4-out-0) to[out=0,in=180] (n2-in-0);
         \draw (n1-out-0) to[out=0,in=180] (mult1-in-0);
@@ -77,15 +77,15 @@
         \draw (g2-out-0) to[out=0,in=180] (g3-in-0);
         \draw (g3-out-0) to[out=0,in=180] (g4-in-0);
 
-        \pic (h1) at (6.500,1.200) {linear};
-        \pic[val=A_{2,1}] (n1) at (8.000,1.200) {matrix};
-        \pic[val=A_{2,2}] (n2) at (8.000,-0.200) {matrix};
-        \pic (h3) at (9.500,-0.200) {ge};
-        \pic (mult1) at (11.000,0.500) {multiplication};
-        \pic (aff1) at (9.500,-1.300) {affine};
-        \pic[val=s] (sc1) at (10.500,-1.300) {scalar};
-        \pic (mult2) at (12.500,-0.200) {multiplication};
-        \pic[val=B_2] (h4) at (14.000,-0.200) {comatrix};
+        \pic (h1) at (6.500,1.500) {linear};
+        \pic[val=A_{2,1}] (n1) at (8.000,1.500) {matrix};
+        \pic[val=A_{2,2}] (n2) at (8.000,0.500) {matrix};
+        \pic (h3) at (9.500,0.500) {ge};
+        \pic (mult1) at (11.000,1.000) {multiplication};
+        \pic (aff1) at (9.500,-0.500) {affine};
+        \pic[val=s] (sc1) at (10.500,-0.500) {scalar};
+        \pic[yscale=1.5] (mult2) at (12.500,0.250) {multiplication};
+        \pic[val=B_2] (h4) at (14.000,0.250) {comatrix};
         \draw (h1-out-0) to[out=0,in=180] (n1-in-0);
         \draw (g4-out-0) to[out=0,in=180] (n2-in-0);
         \draw (n2-out-0) to[out=0,in=180] (h3-in-0);
@@ -119,7 +119,7 @@
         \pic (g6) at (5.500,2.700) {linear};
         \pic[val=A_{2,1}] (g7) at (7.000,2.700) {matrix};
         \draw (g6-out-0) to[out=0,in=180] (g7-in-0);
-        \pic (g10) at (9.000,2.100) {multiplication};
+        \pic[yscale=1.2] (g10) at (9.000,2.100) {multiplication};
         \draw (g7-out-0) to[out=0,in=180] (g10-in-0);
         \draw (g9-out-0) to[out=0,in=180] (g10-in-1);
         % bottom row
@@ -127,7 +127,7 @@
         \pic[val=s] (g12) at (7.500,0.400) {scalar};
         \draw (g11-out-0) to[out=0,in=180] (g12-in-0);
         % merge
-        \pic (g14) at (10.500,1.250) {multiplication};
+        \pic[yscale=1.7] (g14) at (10.500,1.250) {multiplication};
         \draw (g10-out-0) to[out=0,in=180] (g14-in-0);
         \draw (g12-out-0) to[out=0,in=180] (g14-in-1);
         \pic[val=B_2] (g15) at (12.000,1.250) {comatrix};
@@ -155,7 +155,7 @@
         \pic[val=D] (g8) at (6.000,2.700) {matrix};
         \draw (g6-out-0) to[out=0,in=180] (g7-in-0);
         \draw (g7-out-0) to[out=0,in=180] (g8-in-0);
-        \pic (g12) at (8.000,2.100) {multiplication};
+        \pic[yscale=1.2] (g12) at (8.000,2.100) {multiplication};
         \draw (g8-out-0) to[out=0,in=180] (g12-in-0);
         \draw (g9-out-0) to[out=0,in=180] (g12-in-1);
         \pic[val=D] (g13) at (9.500,2.100) {comatrix};
@@ -165,7 +165,7 @@
         \pic[val=s] (g15) at (8.000,0.400) {scalar};
         \draw (g14-out-0) to[out=0,in=180] (g15-in-0);
         % merge
-        \pic (g17) at (11.500,1.250) {multiplication};
+        \pic[yscale=1.7] (g17) at (11.500,1.250) {multiplication};
         \draw (g13-out-0) to[out=0,in=180] (g17-in-0);
         \draw (g15-out-0) to[out=0,in=180] (g17-in-1);
         \pic[val=B_2] (g18) at (13.000,1.250) {comatrix};
@@ -193,7 +193,7 @@
         \pic[val=D] (g8) at (6.000,2.700) {matrix};
         \draw (g6-out-0) to[out=0,in=180] (g7-in-0);
         \draw (g7-out-0) to[out=0,in=180] (g8-in-0);
-        \pic (g12) at (8.000,2.100) {multiplication};
+        \pic[yscale=1.2] (g12) at (8.000,2.100) {multiplication};
         \draw (g8-out-0) to[out=0,in=180] (g12-in-0);
         \draw (g9-out-0) to[out=0,in=180] (g12-in-1);
         \pic[val=D] (g13) at (9.500,2.100) {comatrix};
@@ -229,7 +229,7 @@
         \pic[val=D] (g8) at (6.000,2.700) {matrix};
         \draw (g6-out-0) to[out=0,in=180] (g7-in-0);
         \draw (g7-out-0) to[out=0,in=180] (g8-in-0);
-        \pic (g13) at (8.000,2.100) {multiplication};
+        \pic[yscale=1.2] (g13) at (8.000,2.100) {multiplication};
         \draw (g8-out-0) to[out=0,in=180] (g13-in-0);
         \draw (g5-out-0) to[out=0,in=180] (g13-in-1);
         \pic (g14) at (9.000,2.100) {ge};
