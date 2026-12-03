@@ -29,8 +29,8 @@ The four categories fit this simple distinction:
 \begin{array}{c|cc}
  & \text{without constants} & \text{with constants}\\
 \hline
-\text{equations} & \mathbf{LinRel} & \mathbf{AffRel}\\
-\text{inequalities} & \mathbf{PCRel} & \mathbf{PolyRel}
+\text{equations} & \text{Linear subspaces } (\mathbf{LinRel}) & \text{Affine subspaces } (\mathbf{AffRel})\\
+\text{inequalities} & \text{Polyhedral cones } (\mathbf{PCRel}) & \text{Polyhedra } (\mathbf{PolyRel})
 \end{array}
 \]
 Where $PCRel$ and $PolyRel$ are the categories whose morphisms are, just as $AffRel$ 
@@ -93,7 +93,10 @@ $(-\infty,x]$; drawn as a subset of the plane, it is a half-plane. Because
 the relation is a cone, whenever $x$ is related to $y$, every positive
 multiple $\lambda x$ is related to $\lambda y$, so related pairs come in
 whole rays through the origin.
-
+The two readings are like two ways of looking at a landscape.
+Seen from above, as a bird's-eye view, the relation is a single figure in
+the product space. Seen from the ground, standing at an input $x$, it is
+the region of outputs that can be reached from where we stand.
 Notice the connection with the previous chapter: where we could write
 $Ax=By$, we can now write $Ax\ge By$. We still have no constants, and
 setting all variables to zero still satisfies the constraints. This is

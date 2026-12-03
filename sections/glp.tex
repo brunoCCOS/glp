@@ -599,37 +599,35 @@ Appendix~\ref{appendix:pipe-laws}.
 Our network contains three routes from $s$ to $t$: $s\to a\to b\to t$,
 $s\to b\to t$, and $s\to a\to t$. Following each route and merging its
 pipes by the first law gives priced pipes $(1,3)$, $(2,3)$ and $(2,4)$.
-The network is equal to these three routes placed side by side:
+The network is equal to these three routes placed side by side. The first
+two routes have the same price: commuting the two sums with the intermediary
+pipe $(2,3)$, by coassociativity and associativity, and applying the parallel
+law (Proposition~\ref{prop:pipe-parallel}) merges them into a single pipe
+$(3,3)$. The network is therefore equal to two pipes placed side by side:
 \[
 \begin{tikzpicture}[axpic, pipe/.style={draw, minimum width=0.9cm,
     minimum height=0.5cm, inner sep=1pt, font=\scriptsize}]
   \node[anchor=east] at (-0.250,0) {$d$};
-  \pic[yscale=2] (c1) at (0.500,0.000) {comultiplication};
-  \draw (-0.250,0) -- (c1-in-0);
-  \pic (c2) at (1.500,-1.000) {comultiplication};
-  \node[pipe] (r1) at (3.000, 1.000) {$1,3$};
-  \node[pipe] (r2) at (3.000,-0.500) {$2,3$};
-  \node[pipe] (r3) at (3.000,-1.500) {$2,4$};
-  \draw (c1-out-0) -- (r1.west);
-  \draw (c1-out-1) -- (c2-in-0);
-  \draw (c2-out-0) -- (r2.west);
-  \draw (c2-out-1) -- (r3.west);
-  \pic (m2) at (4.500,-1.000) {multiplication};
-  \pic[yscale=2] (m1) at (6.000, 0.000) {multiplication};
-  \draw (r2.east) -- (m2-in-0);
-  \draw (r3.east) -- (m2-in-1);
-  \draw (r1.east) -- (m1-in-0);
-  \draw (m2-out-0) -- (m1-in-1);
-  \draw (m1-out-0) -- (6.750,0);
-  \node[anchor=west] at (6.750,0) {$d'$};
+  \pic (c) at (0.500,0.000) {comultiplication};
+  \draw (-0.250,0) -- (c-in-0);
+  \node[pipe] (q1) at (2.000, 0.500) {$3,3$};
+  \node[pipe] (q2) at (2.000,-0.500) {$2,4$};
+  \draw (c-out-0) -- (q1.west);
+  \draw (c-out-1) -- (q2.west);
+  \pic (m) at (3.500,0.000) {multiplication};
+  \draw (q1.east) -- (m-in-0);
+  \draw (q2.east) -- (m-in-1);
+  \draw (m-out-0) -- (4.250,0);
+  \node[anchor=west] at (4.250,0) {$d'$};
 \end{tikzpicture}
 \]
-This is the one step that looks at the network as a whole rather than
-pipe by pipe. It holds because the pipes shared by two routes, $s\to a$ and
-$b\to t$, each have room for both routes at once ($1+2\le3$).
+The step from the network to its routes is the one that looks at the network
+as a whole rather than pipe by pipe. It holds because the pipes shared by two
+routes, $s\to a$ and $b\to t$, each have room for both routes at once
+($1+2\le3$).
 
-From here everything is local. The first two routes cost $3$ per unit and
-carry $1+2=3$ units between them; the third costs $4$ and carries $2$ more.
+From here everything is local. The upper pipe costs $3$ per unit and
+carries $3$ units; the lower one costs $4$ and carries $2$ more.
 Reading the picture, the network is a pipe of capacity $5$ that charges $3$
 per unit for the first three units and $4$ for the last two, which is
 exactly
@@ -638,5 +636,5 @@ V(d)=\begin{cases}3d, & 0\le d\le3,\\ 4d-3, & 3\le d\le5,\\
 +\infty, & \text{otherwise}.\end{cases}
 \]
 Hence $V(1)=3$, $V(4)=13$, $V(5)=17$, and $V(6)=+\infty$. Forgetting the
-prices, the same picture reduces to a single pipe of capacity $1+2+2=5$,
+prices, the same picture reduces to a single pipe of capacity $3+2=5$,
 which is the maximum flow found in Section~\ref{sec:gpa-flow}.
